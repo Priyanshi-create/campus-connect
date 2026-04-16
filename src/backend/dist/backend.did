@@ -1,0 +1,86 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type Timestamp = int;
+type NoticeId = nat;
+type Notice = 
+ record {
+   author: UserId;
+   content: text;
+   createdAt: Timestamp;
+   id: NoticeId;
+   title: text;
+ };
+type NoteId = nat;
+type Note = 
+ record {
+   filename: text;
+   id: NoteId;
+   storageId: text;
+   uploadedAt: Timestamp;
+   uploader: UserId;
+ };
+type MessageId = nat;
+type ChatMessage = 
+ record {
+   author: UserId;
+   content: text;
+   createdAt: Timestamp;
+   id: MessageId;
+ };
+type AiRole = 
+ variant {
+   assistant;
+   user;
+ };
+type AiMessage = 
+ record {
+   content: text;
+   createdAt: Timestamp;
+   role: AiRole;
+ };
+service : {
+  _initializeAccessControl: () -> ();
+  addNote: (filename: text, storageId: text) -> (NoteId);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  clearAiConversation: () -> ();
+  deleteNote: (id: NoteId) -> (bool);
+  deleteNotice: (id: NoticeId) -> (bool);
+  getAiConversation: () -> (vec AiMessage) query;
+  getAllNotices: () -> (vec Notice) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getChatMessages: (limit: nat, beforeId: opt MessageId) ->
+   (vec ChatMessage) query;
+  isCallerAdmin: () -> (bool) query;
+  listNotes: () -> (vec Note) query;
+  postNotice: (title: text, content: text) -> (NoticeId);
+  sendAiMessage: (content: text) -> (text);
+  sendChatMessage: (content: text) -> (MessageId);
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+}

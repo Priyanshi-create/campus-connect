@@ -1,0 +1,95 @@
+// Version: 1.0.0
+type AiMessage__109252408 = AiMessage__333831529;
+type AiMessage__333831529 =
+  {
+    content : Text;
+    createdAt : Timestamp__301639476;
+    role : AiRole__300416977
+  };
+type AiRole__300416977 = {#assistant; #user};
+type ChatMessage__559859432 =
+  {
+    author : UserId__158757552;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : MessageId__291319400
+  };
+type ChatMessage__665074443 = ChatMessage__559859432;
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MessageId__291319400 = Nat;
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type NoteId__167160349 = Nat;
+type Note__1063160515 =
+  {
+    filename : Text;
+    id : NoteId__167160349;
+    storageId : Text;
+    uploadedAt : Timestamp__301639476;
+    uploader : UserId__158757552
+  };
+type Note__641183515 = Note__1063160515;
+type NoticeId__539436524 = Nat;
+type Notice__313028600 =
+  {
+    author : UserId__158757552;
+    content : Text;
+    createdAt : Timestamp__301639476;
+    id : NoticeId__539436524;
+    title : Text
+  };
+type Notice__38796809 = Notice__313028600;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1054455867 = {#admin; #guest; #user};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1054455867>
+    };
+  stable chatMessages :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ChatMessage__665074443]];
+      var elementIndex : Nat__490723111
+    };
+  stable conversations :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<AiMessage__109252408>>;
+      var size : Nat__490723111
+    };
+  stable var nextMessageId : Nat;
+  stable var nextNoteId : Nat;
+  stable var nextNoticeId : Nat;
+  stable notes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Note__641183515]];
+      var elementIndex : Nat__490723111
+    };
+  stable notices :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Notice__38796809]];
+      var elementIndex : Nat__490723111
+    }
+};

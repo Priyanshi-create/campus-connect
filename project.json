@@ -1,0 +1,21 @@
+{
+  "overview": "Campus Connect is a web app for students, staff, and admins to communicate and collaborate. It features role-based login, a notices board, campus-wide group chat, file sharing for study notes, and an AI chat assistant with streaming responses.",
+  "features": [
+    "Internet Identity login with admin/staff/student roles",
+    "Dashboard with 4 navigation cards",
+    "Notices board (admin/staff post, all view)",
+    "Campus-wide single group chat with real-time polling",
+    "Notes file upload and download via cloud storage",
+    "AI Chat with streaming GPT-4o-mini responses"
+  ],
+  "category": "productivity",
+  "tags": [
+    "campus",
+    "education",
+    "chat",
+    "notes",
+    "ai",
+    "collaboration"
+  ],
+  "last_updated": "2026-04-16T04:01:30.829Z"
+}
